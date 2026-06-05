@@ -1,0 +1,1 @@
+/Users/monikazakaryan/Desktop/previous works/shopify-portfolio/retro-quality-theme/AGENTS.md

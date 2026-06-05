@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "featured-banner": {
+      "type": "featured-banner",
+      "settings": {
+        "heading": "Ride The Mountain",
+        "subheading": "Premium snowboards for every terrain. Free shipping over $150.",
+        "button_text": "Shop Now",
+        "button_url": "/collections/all"
+      }
+    },
+    "brand-features": {
+      "type": "brand-features",
+      "settings": {
+        "heading": "Why Ride With Us",
+        "subheading": "Built for riders. Backed by experts."
+      }
+    },
+    "product-grid": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "Our Snowboards",
+        "subheading": "Built for the mountain. Designed for performance.",
+        "products_count": 4
+      }
+    }
+  },
+  "order": [
+    "featured-banner",
+    "brand-features",
+    "product-grid"
+  ]
+}

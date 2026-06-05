@@ -1,0 +1,118 @@
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+<section class="product-grid-section full-width">
+  <div class="product-grid-section__header">
+    <h2 class="product-grid-section__heading">{{ section.settings.heading }}</h2>
+    <p class="product-grid-section__subheading">{{ section.settings.subheading }}</p>
+  </div>
+
+  <div class="product-grid">
+    {% assign collection = collections[section.settings.collection] %}
+    {% if collection and collection.products.size > 0 %}
+      {% for product in collection.products limit: section.settings.products_count %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% else %}
+      {% for product in collections.all.products limit: section.settings.products_count %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Snowboards"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Built for the mountain. Designed for performance."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Number of products",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Grid"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+.product-grid-section {
+  padding: 5rem 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  &__heading {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #0d1f2d;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.6rem;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(to right, #4a9bb5, #a8d8ea);
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+  }
+
+  &__subheading {
+    font-size: 1rem;
+    color: #6b9aaa;
+    letter-spacing: 0.06em;
+    margin-top: 0.8rem;
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.8rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+{% endstylesheet %}

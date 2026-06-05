@@ -1,0 +1,115 @@
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+
+<div class="coll-page">
+  <div class="coll-page__header">
+    <h1 class="coll-page__title">{{ collection.title }}</h1>
+    <p class="coll-page__count">{{ collection.products_count }} boards</p>
+  </div>
+
+  {% paginate collection.products by 12 %}
+    <div class="product-grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+    <div class="coll-page__pagination">
+      <nav class="pagination">
+        {% if paginate.previous %}
+          <a href="{{ paginate.previous.url }}">←</a>
+        {% endif %}
+
+        {% for part in paginate.parts %}
+          {% if part.is_link %}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {% else %}
+            <span>{{ part.title }}</span>
+          {% endif %}
+        {% endfor %}
+
+        {% if paginate.next %}
+          <a href="{{ paginate.next.url }}">→</a>
+        {% endif %}
+      </nav>
+    </div>
+  {% endif %}
+  {% endpaginate %}
+</div>
+
+{% stylesheet %}
+.coll-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+.coll-page__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.coll-page__title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0d1f2d;
+  margin-bottom: 0.5rem;
+}
+
+.coll-page__title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(to right, #4a9bb5, #a8d8ea);
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+.coll-page__count {
+  font-size: 0.85rem;
+  color: #6b9aaa;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.coll-page__pagination {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.coll-page__pagination .pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.coll-page__pagination a,
+.coll-page__pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid #dce8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4a9bb5;
+  text-decoration: none;
+}
+
+.coll-page__pagination a:hover {
+  background: #4a9bb5;
+  color: white;
+  border-color: #4a9bb5;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.collection",
+  "settings": []
+}
+{% endschema %}

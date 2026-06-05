@@ -1,0 +1,106 @@
+{{ 'brand-features.css' | asset_url | stylesheet_tag }}
+
+<section class="bf full-width">
+  <div class="bf__inner">
+    <div class="bf__header">
+      <h2 class="bf__title">{{ section.settings.heading }}</h2>
+      <p class="bf__sub">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="bf__grid">
+      {% for block in section.blocks %}
+        <div class="bf__card" {{ block.shopify_attributes }}>
+          <div class="bf__icon">
+            {{ block.settings.icon }}
+          </div>
+          <h3 class="bf__card-title">{{ block.settings.title }}</h3>
+          <p class="bf__card-desc">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Ride With Us"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Built for riders. Backed by experts."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji or symbol)",
+          "default": "🏔️"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Free delivery on all orders over $150. Get your gear fast."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🏔️",
+            "title": "Free Shipping",
+            "description": "Free delivery on all orders over $150. Get your board fast, wherever you are."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🏂",
+            "title": "Expert Advice",
+            "description": "Our team are riders first. We help you find the perfect board for your style."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "↩️",
+            "title": "30-Day Returns",
+            "description": "Not the right fit? Free returns within 30 days, no questions asked."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🛡️",
+            "title": "2-Year Warranty",
+            "description": "Every board is backed by our 2-year manufacturer warranty. Ride with confidence."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
